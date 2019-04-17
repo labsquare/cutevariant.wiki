@@ -8,6 +8,7 @@
 * BAM viewer 
 * Literature associated 
 * show TAD https://github.com/deeptools/pyGenomeTracks
+* HGVS checker 
 
 
 ## Static Module 
