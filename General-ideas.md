@@ -1,13 +1,19 @@
 ## Query Module 
 * Transition / Transversion plot 
+* HPO widget
 
 ## Variant Module 
 * 3d protein viewer 
+* gene view ( from refseq ) 
+* BAM viewer 
+* Literature associated 
+
 
 ## Static Module 
 * hapmap on private/public variant
 * Upset plot for samples intersection 
 * Filter strategie for de Novo, recessif, dominant, X-linked 
+* ANPGM scoring tools
 
 ## Settings 
 * Genom : Download IGV genom / set location 
