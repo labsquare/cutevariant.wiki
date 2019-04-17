@@ -16,6 +16,7 @@
 * Upset plot for samples intersection 
 * Filter strategie for de Novo, recessif, dominant, X-linked 
 * ANPGM scoring tools
+* relatedness2 de vcftools / kinship 
 
 ## Settings 
 * Genom : Download IGV genom / set location 
