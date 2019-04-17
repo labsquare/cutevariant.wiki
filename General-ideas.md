@@ -10,7 +10,7 @@
 * show TAD https://github.com/deeptools/pyGenomeTracks
 * HGVS checker 
 * Plot field value distribution and show where the actual variant is located
-
+* Annotate variant with https://github.com/biothings/myvariant.py
 
 ## Static Module 
 * hapmap on private/public variant
