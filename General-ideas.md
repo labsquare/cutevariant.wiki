@@ -9,6 +9,7 @@
 * Literature associated 
 * show TAD https://github.com/deeptools/pyGenomeTracks
 * HGVS checker 
+* Plot field value distribution and show where the actual variant is located
 
 
 ## Static Module 
