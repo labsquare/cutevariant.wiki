@@ -7,6 +7,7 @@
 * gene view ( from refseq ) 
 * BAM viewer 
 * Literature associated 
+* show TAD https://github.com/deeptools/pyGenomeTracks
 
 
 ## Static Module 
