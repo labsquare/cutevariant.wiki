@@ -1,4 +1,4 @@
-Cutevariant imports variant data from an Abstract class called [AbstractReader](https://github.com/labsquare/cutevariant/blob/master/cutevariant/core/reader/abstractreader.py). You can inherits from it to support custom format which contains variants.
+Cutevariant imports variant data from an Abstract class called [AbstractReader](https://github.com/labsquare/cutevariant/blob/master/cutevariant/core/reader/abstractreader.py). You can inherit from it to support custom format which contains variants.
 
 ## Methods to override 
 3 methods must be overrided : 
