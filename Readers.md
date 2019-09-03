@@ -34,7 +34,7 @@ Yield variants as dictionnaries with the following structure:
     - **field n** (_type__): n fields more returns by get_fields with category **annotations**
 - **samples** (list):
     - **name** (_str_): name of sample 
-    - **gt** (int): Genotype of variant for a sample. ( 0: homozygous wild, 1: heterozygous, 2: homozygous muted, -1: unknown)
+    - **gt** (int): Genotype of variant for the sample. ( 0: homozygous wild, 1: heterozygous, 2: homozygous muted, -1: unknown)
 
 ```json
 {
