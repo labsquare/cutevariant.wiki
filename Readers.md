@@ -102,11 +102,6 @@ class FakeReader(AbstractReader):
         }
 
     def get_fields(self):
-        """Extract fields informations from VCF fields
-        .. note:: Fields used in PRIMARY KEYS have the constraint NOT NULL.
-            By default, all other fields can have NULL values.
-        """
-
         yield {
             "name": "chr",
             "category": "variants",
