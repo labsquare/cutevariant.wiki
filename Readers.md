@@ -52,7 +52,7 @@ Yield variants as dictionnaries with the following structure:
 ```
 
 ### AbstractReader.get_samples()
-Return a list of samples. If you have no sample, you can miss to override this methods.
+Return a list of samples. If you have no sample, you can avoid to override this method.
 
 ## Exemple 
 You can get inspired by the [FakeReader](https://github.com/labsquare/cutevariant/blob/master/cutevariant/core/reader/fakereader.py)
