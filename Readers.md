@@ -163,3 +163,15 @@ class FakeReader(AbstractReader):
     def get_samples(self):
         return ["sacha"]
 ```
+
+## Usage 
+AbstractReader take a device as input. 
+
+```python 
+reader = FakeReader(open("yourfile","r))
+for variant in reader.get_variants():
+     print(variant)
+
+```
+
+
