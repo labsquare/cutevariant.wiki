@@ -23,18 +23,18 @@ Yield fields as dictionnaries with the following structure:
 
 ### AbstractReader.get_variants()
 Yield variants as dictionnaries with the following structure:
-- *chr* (_str_): chromosom name  
-- *pos* (_str_): chromosom name  
-- *ref* (_str_): chromosom name  
-- *alt* (_str_): chromosom name  
-- *field n* (_type_): n fields more returns by get_fields with category **variants**
-- *annotations* (_list_):
-    - *transcript* (_str_): Transcript name 
-    - *gene* (_str_): gene name 
-    - *field n* (_type__): n fields more returns by get_fields with category **annotations**
-- *samples* (list):
-    - *name* (_str_): name of sample 
-    - *gt* (int): Genotype of variant for a sample. ( 0: homozygous wild, 1: heterozygous, 2: homozygous muted, -1: unknown)
+- **chr** (_str_): chromosom name  
+- **pos** (_str_): chromosom name  
+- **ref** (_str_): chromosom name  
+- **alt** (_str_): chromosom name  
+- **field n** (_type_): n fields more returns by get_fields with category **variants**
+- **annotations** (_list_):
+    - **transcript** (_str_): Transcript name 
+    - **gene** (_str_): gene name 
+    - **field n** (_type__): n fields more returns by get_fields with category **annotations**
+- **samples** (list):
+    - **name** (_str_): name of sample 
+    - **gt** (int): Genotype of variant for a sample. ( 0: homozygous wild, 1: heterozygous, 2: homozygous muted, -1: unknown)
 
 ```json
 {
@@ -44,8 +44,8 @@ Yield variants as dictionnaries with the following structure:
  "alt": "A",
  "dp": 32,
  "annotations": [
-     {"transcript": "NM_234234", "gene": "CFTR", "in_exon": true},
-     {"transcript": "NM_234235", "gene": "CFTR","in_exon": false},
+     {"transcript": "NM_234234", "gene": "CFTR", "in_exon": true, "pathogen_score": 0.2},
+     {"transcript": "NM_234235", "gene": "CFTR","in_exon": false, "pathogen_score": 0.5},
  ],
  "samples": [{"name": "sacha", "gt": 1, "af": 0.4}]
 }
