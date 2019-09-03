@@ -5,7 +5,7 @@ To create a plugin, you must write a class which inherits from [Plugin](https://
 
 # Exemple 
 Create the following file as demo.py and copy it into cutevariant/gui/plugins/demo/.
-Filename, folder and className must respect the format ( demo and DemoPlugin)
+Filename, folder and className must respect the naming ( demo and DemoPlugin)
 
 ```python
 from PySide2.QtWidgets import *
