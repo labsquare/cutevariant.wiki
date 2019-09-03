@@ -1,4 +1,4 @@
-Cutevariant imports variant data from an Abstract class called [AbstractReader](https://github.com/labsquare/cutevariant/blob/master/cutevariant/core/reader/abstractreader.py). You can inherit from it to support custom format which contains variants.
+Cutevariant imports variant data from an Abstract class called [AbstractReader](https://github.com/labsquare/cutevariant/blob/master/cutevariant/core/reader/abstractreader.py). You can inherit from it to support custom format which contains variants. VCF readers already have been done and are located in [readers](https://github.com/labsquare/cutevariant/tree/master/cutevariant/core/reader) package.
 
 ## Methods to override 
 3 methods must be overrided : 
@@ -13,7 +13,7 @@ Yield fields as dictionnaries with the following structure:
 
 ```json
 {
-    "name": "chr", 
+     "name": "chr", 
      "category": "variants",    
      "description": "chromosom",    
      "type": "str",    
