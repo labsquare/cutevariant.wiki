@@ -50,24 +50,21 @@ If you create a class derived from PluginSettingsWidget, it will create an entry
 from cutevariant.gui import plugin, settings
 
 class CityPane(settings.BaseWidget):
-     pass 
+     def load(self):
+         return True
+     def save(self):
+         return True 
 
 class StylePane(settings.BaseWidget):
-    pass
+     def load(self):
+         return True
+     def save(self):
+         return True 
 
 class FelixSettingsWidget(plugin.PluginSettingsWidget):
     def __init__(self, parent=None):
         super().__init__(parent)
         self.add_settings_widget(CityPane())
         self.add_settings_widget(StylePane())
-
-
-    def load(self):
-        return True 
-
-    def save(self):
-        return True
-
-
 
 ```
