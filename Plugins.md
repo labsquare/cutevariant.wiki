@@ -47,12 +47,20 @@ If you create a class derived from PluginSettingsWidget, it will create an entry
 ### Exemples 
 
 ```python
+from cutevariant.gui import plugin, settings
+
+class CityPane(settings.BaseWidget):
+     pass 
+
+class StylePane(settings.BaseWidget):
+    pass
+
 class FelixSettingsWidget(plugin.PluginSettingsWidget):
     def __init__(self, parent=None):
         super().__init__(parent)
-        main_layout = QVBoxLayout()
-        main_layout.addWidget(QPushButton("hello felix"))
-        self.setLayout(main_layout)
+        self.add_settings_widget(CityPane())
+        self.add_settings_widget(StylePane())
+
 
     def load(self):
         return True 
