@@ -41,7 +41,8 @@ if __name__ == "__main__":
     w.show()
     app.exec_()
 ```
-### Widget Location
+
+### Widget Location
 You can specify with LOCATION class attribute the region of the mainwindow where the widget will be installed.
 There are 3 possibles locations:DOCK_LOCATION, CENTRAL_LOCATION, FOOTER_LOCATION.
 
