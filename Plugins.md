@@ -35,7 +35,7 @@ class FelixWidget(plugin.PluginWidget):
 # You can test the plugin directly by running the script bellow 
 if __name__ == "__main__":
     app = QApplication(sys.argv)
-    plugin = InfovariantPlugin()
+    plugin = FelixWidget()
     w = p.get_widget()
     w.show()
     app.exec_()
