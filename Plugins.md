@@ -25,6 +25,7 @@ from PySide2.QtWidgets import *
 from cutevariant.gui import plugin
 
 class FelixWidget(plugin.PluginWidget):
+    LOCATION = DOCK_LOCATION
     def __init__(self, parent=None):
         super().__init__(parent)
         main_layout = QVBoxLayout()
@@ -40,6 +41,10 @@ if __name__ == "__main__":
     w.show()
     app.exec_()
 ```
+### Widget Location
+You can specify with LOCATION class attribute the region of the mainwindow where the widget will be installed.
+There are 3 possibles locations:DOCK_LOCATION, CENTRAL_LOCATION, FOOTER_LOCATION.
+
 
 ## PluginSettingsWidget
 If you create a class derived from PluginSettingsWidget, it will create an entry in settings dialog.
