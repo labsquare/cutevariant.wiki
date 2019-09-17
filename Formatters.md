@@ -1,7 +1,7 @@
 A Formatter helps you to customize how data are displayed into the variant view . 
 To create your own Formatter, you need a class which inherits from Formatter class.
 You can play on different role like background, foreground, font and decoration. 
-See [ItemDataRole](https://doc.qt.io/qt-5/qt.html#ItemDataRole-enum )for more information
+See [ItemDataRole](https://doc.qt.io/qt-5/qt.html#ItemDataRole-enum) for more information
 
 ## Exemple 
 
