@@ -16,6 +16,13 @@ SELECT chr,pos, gene, sample("boby").GT FROM variants WHERE gene in set("hpo")
 SELECT chr,pos, gene, sample("boby").GT FROM variants WHERE case_count = 3 and normal_count = 0
 ```
 
+### Create Statement 
+```
+CREATE boby FROM variants WHERE gene in set("hpo")
+CREATE boby FROM variants IN BED("exome.bed")
+CREATE truc = variant - boby
+```
+
 
 
 
