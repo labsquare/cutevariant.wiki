@@ -9,8 +9,8 @@ genotype("boby").GT
 genotype("boby").isHetero
 genotype("boby").isHomo
 phenotype("boby")
-genotype(*).isHomo  # All samples 
-
+genotype(all).isHomo  # All samples  (AND)
+genotype(any).isHomo  # At least one sample  (OR)
 ```
 
 ### Operateur 
