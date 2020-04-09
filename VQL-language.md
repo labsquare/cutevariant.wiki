@@ -13,7 +13,7 @@ genotype(*).isHomo  # All samples
 
 ```
 
-### Operateur 
+### Operateur 
 
 ```
 field == 3 
