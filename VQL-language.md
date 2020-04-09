@@ -59,7 +59,7 @@ SELECT chr,pos, gene, sample("boby").GT FROM variants WHERE regulation has "iron
 SELECT chr,pos, gene, sample("boby").GT FROM variants WHERE gene in set("hpo.txt")
 SELECT chr,pos, gene, sample("boby").GT FROM variants WHERE gene in set("hpo.txt")
 SELECT chr,pos, gene, sample("boby").GT FROM variants WHERE case_count = 3 and normal_count = 0
-
+SELECT chr,pos, gene, sample("boby").GT FROM variants WHERE case_count = 3 and normal_count = 0 ORDER BY truc
 ```
 
 ### Create Statement 
