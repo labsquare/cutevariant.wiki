@@ -23,7 +23,8 @@ field has exonic   #   field = exonic;utr;truc
 field == None
 field is None
 field LIKE "%boby%"    # LIKE 
-field ~ "exon.+"       # REGEXP 
+field =~ "exon.+"       # REGEXP 
+field !~ "exon.+"       # DOES NOT MATCH REGEXP 
 
 genotype(all).DP > 10  ==>  genotype("boby").DP > 10 and genotype("sacha").DP > 10 and genotype("sacha").DP > 10 
 genotype(any).DP > 10  ==>  genotype("boby").DP > 10 or genotype("sacha").DP > 10 or genotype("sacha").DP > 10 
