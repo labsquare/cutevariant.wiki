@@ -11,7 +11,6 @@ genotype("boby").isHomo
 phenotype("boby")
 genotype(*).isHomo  # All samples 
 
-
 ```
 
 ### Operateur 
@@ -31,6 +30,16 @@ genotype(any).DP > 10  ==>  genotype("boby").DP > 10 or genotype("sacha").DP > 1
 
 ```
 
+### Values 
+
+```
+val = 3,
+val = 3.4,
+val = "CFTR"
+val = set("gene.txt") # Create value table and intersect within 
+
+```
+
 
 ### Select statement 
 ```
@@ -43,8 +52,8 @@ SELECT chr,pos, gene, sample("boby").GT FROM variants WHERE sample("boby").GT = 
 SELECT chr,pos, gene, sample("boby").GT FROM variants WHERE sample("boby").isHetero = True
 SELECT chr,pos, gene, sample("boby").GT FROM variants WHERE consequence has "exon"
 SELECT chr,pos, gene, sample("boby").GT FROM variants WHERE regulation has "iron_transport"
-SELECT chr,pos, gene, sample("boby").GT FROM variants WHERE gene in set("hpo")
-SELECT chr,pos, gene, sample("boby").GT FROM variants WHERE gene in set("hpo")
+SELECT chr,pos, gene, sample("boby").GT FROM variants WHERE gene in set("hpo.txt")
+SELECT chr,pos, gene, sample("boby").GT FROM variants WHERE gene in set("hpo.txt")
 SELECT chr,pos, gene, sample("boby").GT FROM variants WHERE case_count = 3 and normal_count = 0
 
 ```
@@ -53,7 +62,12 @@ SELECT chr,pos, gene, sample("boby").GT FROM variants WHERE case_count = 3 and n
 ```
 CREATE boby FROM variants WHERE gene in ("CFTR","TRUC")
 CREATE boby FROM variants IN BED("exome.bed")
-CREATE truc = variant - boby
+CREATE boby FROM variants NOT IN BED("exome.bed")
+CREATE truc = variant - boby   # EXCEPT
+CREATE truc = variant & boby # INTERSECT
+CREATE truc = variant  + boby # UNION 
+
+CREATE denovo = (maman + papa ) - enfant 
 ```
 
 
