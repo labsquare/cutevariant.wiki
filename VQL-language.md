@@ -36,6 +36,9 @@ genotype(any).DP > 10  ==>  genotype("boby").DP > 10 or genotype("sacha").DP > 1
 val = 3,
 val = 3.4,
 val = "CFTR"
+val = None
+val = True
+val IN (a,b,c)
 val = set("gene.txt") # Create value table and intersect within 
 
 ```
