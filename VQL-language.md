@@ -66,7 +66,6 @@ SELECT chr,pos, gene, sample("boby").GT FROM variants WHERE case_count = 3 and n
 ```
 CREATE boby FROM variants WHERE gene in ("CFTR","TRUC")
 CREATE boby FROM variants INTERSECT BED("exome.bed")
-CREATE boby FROM variants NOT INTERSECT IN BED("exome.bed")
 CREATE truc = variant - boby   # EXCEPT
 CREATE truc = variant & boby # INTERSECT
 CREATE truc = variant  + boby # UNION 
