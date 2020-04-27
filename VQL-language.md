@@ -40,7 +40,7 @@ val = "CFTR"
 val = None
 val = True
 val IN (a,b,c)
-val = set("gene.txt") # Create value table and intersect within 
+val IN set("sacha") # Create value table and intersect within 
 
 ```
 
