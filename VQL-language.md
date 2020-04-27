@@ -1,16 +1,13 @@
-
 ### Fields 
-string or function 
-
 ```
 chr,
 pos,
-genotype("boby").GT 
-genotype("boby").isHetero
-genotype("boby").isHomo
-phenotype("boby")
-genotype(all).isHomo  # All samples  (AND)
-genotype(any).isHomo  # At least one sample  (OR)
+sample("boby").GT 
+sample("boby").isHetero
+sample("boby").isHomo
+sample("boby")
+sample(all).isHomo  # All samples  (AND)
+sample(any).isHomo  # At least one sample  (OR)
 ```
 
 ### Operateur 
@@ -24,7 +21,6 @@ field == None
 field is None
 field LIKE "%boby%"    # LIKE 
 field =~ "exon.+"       # REGEXP 
-field !~ "exon.+"       # DOES NOT MATCH REGEXP 
 
 genotype(all).DP > 10  ==>  genotype("boby").DP > 10 and genotype("sacha").DP > 10 and genotype("sacha").DP > 10 
 genotype(any).DP > 10  ==>  genotype("boby").DP > 10 or genotype("sacha").DP > 10 or genotype("sacha").DP > 10 
