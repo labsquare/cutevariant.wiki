@@ -68,7 +68,24 @@ CREATE truc = variant  + boby # UNION
 
 CREATE denovo = (maman + papa ) - enfant 
 ```
+### Show Command
 
+```
+Show selections 
+Show sets 
+Show fields 
+Show samples 
+```
 
+### Import command 
 
+```
+Import set "/home/sacha/test.txt"
+```
+
+### Drop command 
+```
+Drop selections boby2 
+Drop sets boby5 
+```
 
