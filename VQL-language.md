@@ -1,91 +1,137 @@
-### Fields 
-```
-chr,
-pos,
-sample("boby").GT 
-sample("boby").isHetero
-sample("boby").isHomo
-sample("boby")
-sample(all).isHomo  # All samples  (AND)
-sample(any).isHomo  # At least one sample  (OR)
+VQL is a Domain Specific Language to perform several action on a cutevariant project. The main purpose is to filters variants in the same fashion as a SQL query. VQL language can be run from the user interface vql plugin or directly in command line. 
+
+# SELECT clause 
+
+*SELECT* clause is used to choose which fields are displayed.
+
+- Display two fields from variants tables 
+```sql 
+SELECT chr, pos FROM variants
 ```
 
-### Operateur 
-
-```
-field == 3 
-field >= 3 
-field in ('CFTR','GJB2')
-field has exonic   #   field = exonic;utr;truc 
-field == None
-field is None
-field LIKE "%boby%"    # LIKE 
-field =~ "exon.+"       # REGEXP 
-
-genotype(all).DP > 10  ==>  genotype("boby").DP > 10 and genotype("sacha").DP > 10 and genotype("sacha").DP > 10 
-genotype(any).DP > 10  ==>  genotype("boby").DP > 10 or genotype("sacha").DP > 10 or genotype("sacha").DP > 10 
-
+- Display annotations fields from variants tables 
+```sql 
+SELECT chr, pos, annotations.impact FROM variants
+# You can omit annotations prefix 
+SELECT chr, pos, impact FROM variants
 ```
 
-### Values 
-
-```
-val = 3,
-val = 3.4,
-val = "CFTR"
-val = None
-val = True
-val IN (a,b,c)
-val IN set("sacha") # Create value table and intersect within 
-
+- Display genotype field from "boby" sample 
+```sql 
+SELECT sample['boby'].gt FROM variants
 ```
 
+#### Special fields 
+there is special computed fields which allow to perform operation on genotype 
 
-### Select statement 
-```
-SELECT chr,pos FROM variants 
-SELECT chr,pos FROM variants WHERE pos > 30 
-SELECT chr,pos, gene FROM variants WHERE gene = 'CFTR'
-SELECT chr,pos, gene FROM variants WHERE gene in ('CFTR','GJB2')
-SELECT chr,pos, gene, sample("boby").GT FROM variants WHERE gene in ('CFTR','GJB2') AND transcripts = "truc"
-SELECT chr,pos, gene, sample("boby").GT FROM variants WHERE sample("boby").GT = 1
-SELECT chr,pos, gene, sample("boby").GT FROM variants WHERE sample("boby").isHetero = True
-SELECT chr,pos, gene, sample("boby").GT FROM variants WHERE consequence has "exon"
-SELECT chr,pos, gene, sample("boby").GT FROM variants WHERE regulation has "iron_transport"
-SELECT chr,pos, gene, sample("boby").GT FROM variants WHERE gene in set("hpo.txt")
-SELECT chr,pos, gene, sample("boby").GT FROM variants WHERE gene in set("hpo.txt")
-SELECT chr,pos, gene, sample("boby").GT FROM variants WHERE case_count = 3 and normal_count = 0
-SELECT chr,pos, gene, sample("boby").GT FROM variants WHERE case_count = 3 and normal_count = 0 ORDER BY truc
+* **count_hom** : count how many homozygous mutant within samples   
+* **count_ref** : count how many homozygous wild within samples   
+* **count_het** : count how many heterozygous mutant within samples   
+* **count_var** : count how many variation (homozygous or heterozygous)  within samples   
+
+For instance, with a variant dataset of two sample (boby and raymond), the following lines are equivalents : 
+
+```sql 
+SELECT chr, pos FROM variants WHERE sample["boby"].gt = 1 AND sample["raymond"].gt = 2
+SELECT chr, pos FROM variants WHERE count_hom = 1 AND count_het=1
 ```
 
-### Create Statement 
-```
-CREATE boby FROM variants WHERE gene in ("CFTR","TRUC")
-CREATE boby FROM variants INTERSECT BED("exome.bed")
-CREATE truc = variant - boby   # EXCEPT
-CREATE truc = variant & boby # INTERSECT
-CREATE truc = variant  + boby # UNION 
+If your dataset has been imported with a pedigree, you can also filter with case and control status of samples
 
-CREATE denovo = (maman + papa ) - enfant 
-```
-### Show Command
+* **case_count_hom**    : count how many homozygous mutant within samples   
+* **case_count_ref**    : count how many homozygous wild within samples   
+* **case_count_het**    : count how many heterozygous mutant within samples   
+* **control_count_hom** : count how many homozygous mutant within samples   
+* **control_count_ref** : count how many homozygous wild within samples   
+* **control_count_het** : count how many heterozygous mutant within samples   
 
-```
-Show selections 
-Show sets 
-Show fields 
-Show samples 
+For instance, with 4 affected samples and 6 normal samples, look for all variant which are heterozygous in affected samples and homozygous in normal samples : 
+
+```sql
+SELECT chr, pos FROM variants WHERE case_count_ref = 4 AND control_count_hom = 6
 ```
 
-### Import command 
+# WHERE clause 
+
+WHERE clause is used to keep variants according a condition rules
+
+- Filters fields using WHERE clause 
+```sql 
+SELECT chr,pos FROM variants WHERE pos > 3 
+```
+- Where clause can be a nested condition of OR/AND statements
+```sql 
+SELECT chr,pos FROM variants WHERE (pos > 3 AND pos < 100) OR ( impact = 'HIGH')
+```
+
+- Where clause support regular expression . But this can be computing intensive
+```sql 
+SELECT chr,pos FROM variants WHERE transcript ~ "NM.+"
+```
+
+- *Has* operator looks for a word in a list sperated by semicolon ( exonic;intronic)
+```sql 
+SELECT chr,pos FROM variants WHERE consequence HAS "exonic"
+```
+
+- You can also filter using inline set or created set
+
+```sql 
+SELECT chr,pos FROM variants WHERE gene IN ["CFTR", "GJB2"]
+SELECT chr,pos FROM variants WHERE gene IN SET["genelist"] 
+```
+
+# CREATE clause 
+*CREATE* clause is used to create a _selection_ or _tables_  of variants.
+For instance the following code create a new selection named *myselection*
+
+```sql
+CREATE myselection FROM variants WHERE gene = 'CFTR' 
+# You can now select variants from CFTR gene without a filters 
+SELECT chr,pos FROM myselection
+```
+
+You can also create a selections using set operation performed on 2 differents selections.
+Actually union, interesection and difference are supported 
+
+```sql
+# Intersection between A and B 
+CREATE myselection = A & B 
+# Union between A and B 
+CREATE myselection = A + B 
+# Difference between A and B 
+CREATE myselection = A - B 
+```
+
+You can also make an intersection with a bed file : 
+
+```sql
+CREATE myselection FROM variants INTERSECT "/home/boby/panel.bed"  
+```
+
+# IMPORT clause 
+VQL supports importation of different features. Actually, it support only word SET. 
+For example, using a simple text file containing a list of word : 
+
+```sql 
+
+IMPORT SET gene.txt AS mygene
+SELECT chr, pos FROM variants WHERE gene in SET["mygene"]
 
 ```
-Import set "/home/sacha/test.txt"
+
+# DROP clause 
+This clause remove selection or wordset accoding their name 
+
+```sql
+# Remove selection named myselection
+DROP SELECTIONS myselection
+
+# Remove word set name mygene
+DROP SET mygenes
 ```
 
-### Drop command 
-```
-Drop selections boby2 
-Drop sets boby5 
-```
+
+
+
 
