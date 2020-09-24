@@ -53,7 +53,19 @@ SELECT chr, pos FROM variants WHERE case_count_ref = 4 AND control_count_hom = 6
 
 # WHERE clause 
 
-WHERE clause is used to keep variants according a condition rules
+WHERE clause is used to keep variants according a condition rules. 
+Here are the list of accepted operator : 
+
+- field = "value" 
+- field = 234
+- field != 324
+- field > 34
+- field < 30
+- field IN ("CFTR", "boby")
+- field LIKE "test"
+- field NOT LIKE "test" 
+- field ~ "\d+" 
+- field has "exonic"
 
 - Filters fields using WHERE clause 
 ```sql 
