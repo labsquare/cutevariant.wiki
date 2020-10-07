@@ -19,6 +19,8 @@ SELECT chr, pos, impact FROM variants
 - Display genotype field from "boby" sample 
 ```sql 
 SELECT sample['boby'].gt FROM variants
+# If you omit the field, by default it will takes gt 
+SELECT sample['boby'] FROM variants
 ```
 
 #### Special fields 
