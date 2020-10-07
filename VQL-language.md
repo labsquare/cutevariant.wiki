@@ -84,7 +84,7 @@ SELECT chr,pos FROM variants WHERE (pos > 3 AND pos < 100) OR ( impact = 'HIGH')
 SELECT chr,pos FROM variants WHERE transcript ~ "NM.+"
 ```
 
-- *Has* operator looks for a word in a list sperated by semicolon ( exonic;intronic)
+- *Has* operator looks for a word in a list separated by semicolon ( exonic;intronic)
 ```sql 
 SELECT chr,pos FROM variants WHERE consequence HAS "exonic"
 ```
