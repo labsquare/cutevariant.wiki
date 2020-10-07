@@ -64,10 +64,11 @@ Here are the list of accepted operator :
 - field > 34
 - field < 30
 - field IN ("CFTR", "boby")
+- field IN SET["mylist"]  # See SET 
 - field LIKE "test"
 - field NOT LIKE "test" 
-- field ~ "\d+" 
-- field has "exonic"
+- field ~ "\d+"  # Regular expression 
+- field has "exonic" 
 
 - Filters fields using WHERE clause 
 ```sql 
