@@ -130,7 +130,7 @@ For example, using a simple text file containing a list of word :
 
 ```sql 
 
-IMPORT SET gene.txt AS mygene
+IMPORT SET "gene.txt" AS mygene
 SELECT chr, pos FROM variants WHERE gene in SET["mygene"]
 
 ```
