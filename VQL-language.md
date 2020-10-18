@@ -64,7 +64,7 @@ Here are the list of accepted operator :
 - field > 34
 - field < 30
 - field IN ("CFTR", "boby")
-- field IN SET["mylist"]  # See SET 
+- field IN WORDSET["mylist"]  # See SET 
 - field LIKE "test"
 - field NOT LIKE "test" 
 - field ~ "\d+"  # Regular expression 
@@ -93,7 +93,7 @@ SELECT chr,pos FROM variants WHERE consequence HAS "exonic"
 
 ```sql 
 SELECT chr,pos FROM variants WHERE gene IN ["CFTR", "GJB2"]
-SELECT chr,pos FROM variants WHERE gene IN SET["genelist"] 
+SELECT chr,pos FROM variants WHERE gene IN WORDSET["genelist"] 
 ```
 
 # CREATE clause 
@@ -130,8 +130,8 @@ For example, using a simple text file containing a list of word :
 
 ```sql 
 
-IMPORT SET "gene.txt" AS mygene
-SELECT chr, pos FROM variants WHERE gene in SET["mygene"]
+IMPORT WORDSET "gene.txt" AS mygene
+SELECT chr, pos FROM variants WHERE gene in WORDSET["mygene"]
 
 ```
 
