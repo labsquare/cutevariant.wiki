@@ -64,7 +64,7 @@ Here are the list of accepted operator :
 - field > 34
 - field < 30
 - field IN ("CFTR", "boby")
-- field IN WORDSET["mylist"]  # See SET 
+- field IN WORDSET["mylist"]  # See WORDSETS 
 - field LIKE "test"
 - field NOT LIKE "test" 
 - field ~ "\d+"  # Regular expression 
@@ -89,7 +89,7 @@ SELECT chr,pos FROM variants WHERE transcript ~ "NM.+"
 SELECT chr,pos FROM variants WHERE consequence HAS "exonic"
 ```
 
-- You can also filter using inline set or created set
+- You can also filter using inline word set or a created one.
 
 ```sql 
 SELECT chr,pos FROM variants WHERE gene IN ["CFTR", "GJB2"]
@@ -106,7 +106,7 @@ CREATE myselection FROM variants WHERE gene = 'CFTR'
 SELECT chr,pos FROM myselection
 ```
 
-You can also create a selections using set operation performed on 2 differents selections.
+You can also create a selections using set operation performed on 2 different selections.
 Actually union, interesection and difference are supported 
 
 ```sql
@@ -125,25 +125,25 @@ CREATE myselection FROM variants INTERSECT "/home/boby/panel.bed"
 ```
 
 # IMPORT clause 
-VQL supports importation of different features. Actually, it support only word SET. 
+VQL supports importation of different features. Actually, it support only word WORDSETS. 
 For example, using a simple text file containing a list of word : 
 
 ```sql 
 
-IMPORT WORDSET "gene.txt" AS mygene
-SELECT chr, pos FROM variants WHERE gene in WORDSET["mygene"]
+IMPORT WORDSETS "gene.txt" AS mygenes
+SELECT chr, pos FROM variants WHERE gene in WORDSET["mygenes"]
 
 ```
 
 # DROP clause 
-This clause remove selection or wordset accoding their name 
+This clause remove selection or wordset accoding to their names.
 
 ```sql
 # Remove selection named myselection
 DROP SELECTIONS myselection
 
-# Remove word set name mygene
-DROP SET mygenes
+# Remove wordset named mygenes
+DROP WORDSETS mygenes
 ```
 
 
