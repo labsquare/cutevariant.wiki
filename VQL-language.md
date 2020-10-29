@@ -107,13 +107,13 @@ SELECT chr,pos FROM myselection
 ```
 
 You can also create a selections using set operation performed on 2 different selections.
-Actually union, interesection and difference are supported 
+Actually union, intersection and difference are supported 
 
 ```sql
 # Intersection between A and B 
 CREATE myselection = A & B 
 # Union between A and B 
-CREATE myselection = A + B 
+CREATE myselection = A | B 
 # Difference between A and B 
 CREATE myselection = A - B 
 ```
