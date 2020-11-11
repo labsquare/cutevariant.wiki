@@ -18,8 +18,8 @@ depending of the size of the file, it can takes several minutes to be imported i
 
 ## Select fields to display
 You should now see the following view displaying a table of all variants loaded from the VCF file. Different plugins are available around to control the view and filtering in different way.       
-For instance, we selected here from the columns selector plugin, 7 differents fields (chr,pos,ref,alt,consequence,impact,gene).
-You can choose as many fields as you wish. But displaying too much fields will be probably unreadable. Instead you can read fields value from the selected variant inside the InfoVariant plugin. 
+For instance, we selected here from the _columns selector_ plugin, 7 differents fields (chr,pos,ref,alt,consequence,impact,gene).
+You can choose as many fields as you wish. But displaying too much fields will be probably unreadable. Instead you can read fields value from of the current selected variant inside the _InfoVariant_ plugin. 
 
 ![image](https://user-images.githubusercontent.com/1911063/98836859-7ee04300-2442-11eb-9f51-0b76a0fbdf64.png)
 
