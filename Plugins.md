@@ -76,6 +76,7 @@ Example:
 ## PluginWidget example
 The widgets module must contain a class called [Name]Widget which inherits from PluginWidget .
 The prefix [Name] of this class must be the  same as the module Name capitalized. For instance, if the module name is felix, the class must be named FelixWidget.  
+The module should be place in the plugins/ directory of cutevariant.
 
 Example:
 
