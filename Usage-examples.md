@@ -1,5 +1,7 @@
 We will use the same protocol as SnpEff which is described [on this page](https://pcingola.github.io/SnpEff/examples/).       
-As mentioned, the aim is to find a pathogenic mutation in a family of 17 individus where 3 are affected by an homozygous inheritance disease.  
+As mentioned, the aim is to find a pathogenic mutation in a family of 17 individus where 3 (in red) are affected by an homozygous inheritance disease.
+
+![](https://pcingola.github.io/SnpEff/images/Cingolani_Figure2.png)  
 
 ## Download dataset
 
