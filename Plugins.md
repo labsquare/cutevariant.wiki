@@ -41,11 +41,10 @@ a plugin directory.
 
 - Module named `widgets.py`:
 `widget` type: Parent class `PluginWidget`;
-Widget will be displayed on the main window according to the
-attribute `widget_location` of `PluginWidget`.
+Widget will be displayed on the main window according to the `widget_location` .
 - Module named `dialogs.py`:
 `dialog` type: Parent class `PluginDialog`;
-Dialog widget will be accessible from the tool menu of the UI.
+Dialog widget will be accessible from the tool menu.
 - Module named `settings.py`:
 `setting` type: Parent class `PluginSettingsWidget`;
 Widget will be accessible from the settings of the app.
