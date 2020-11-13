@@ -92,7 +92,7 @@ SELECT chr,pos FROM variants WHERE consequence HAS "exonic"
 - You can also filter using inline word set or a created one.
 
 ```sql 
-SELECT chr,pos FROM variants WHERE gene IN ["CFTR", "GJB2"]
+SELECT chr,pos FROM variants WHERE gene IN ("CFTR", "GJB2")
 SELECT chr,pos FROM variants WHERE gene IN WORDSET["genelist"] 
 ```
 
