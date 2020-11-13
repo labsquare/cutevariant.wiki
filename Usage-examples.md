@@ -27,7 +27,7 @@ You can choose as many fields as you wish. But displaying too much fields will b
 
 ## Filter variant with VQL 
 From the original SnpEff documentation, we have to find all variant with HIGH impact where three case are homozygous and the controls are not. 
-Cutevariant generates special fields per variant telling the count of sample with a specific genotype. For instance the field "control_count_hom" return the number of sample'case who are homozygous. using those fields, you can then filters variants which are homzygous in the 3 samples from case group but not in the control group.
+Cutevariant generates special fields per variant telling the count of sample with a specific genotype. For instance the field "control_count_hom" return the number of sample'case who are homozygous. using those fields, you can then filters variants which are homzygous in the 3 samples from case group but not in the control group using the following VQL query.
 
 ```sql
 SELECT favorite,comment,chr,ref,alt,consequence,impact,gene FROM variants 
