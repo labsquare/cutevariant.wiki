@@ -1,7 +1,7 @@
 Formatters allow you to customize the display of variants. For example, using a [QPainter](https://doc.qt.io/qt-5/qpainter.html) you can change the color of a cell according to its value. 
-This feature works as plugins does. Just create a file with Formatter subclass definition and put it inside the *formatters* directory. 
+This feature works as plugins does. Just create a file with Formatter subclass definition and put it inside the *`<cutevariant_rootFolder>/cutevariant/gui/formatters/`* directory. 
 
-## Examples 
+## Code example
 The following example illustrates how to display impact field as red if its value is 'HIGH'
 
 ```python
