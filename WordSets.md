@@ -8,7 +8,7 @@ This is a relevant feature inspired by 'Set' from [SnpSift](https://pcingola.git
 
 
 A wordSet can be created by clicking the '+' button below the 'WordSets' plugin
-Then click 'Add' and edit the field. Each element of your set must on **a single line**
+Then click 'Add' and edit the field. Each element of your set **must be on a single line**
 For example:
 ```
 KRAS
