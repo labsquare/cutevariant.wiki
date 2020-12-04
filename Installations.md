@@ -20,7 +20,7 @@ make run
 
 ## Building your own Windows standalone binary
 Each release of *cutevariant* comes with pre-built Windows binaires, but this procedure can be used when you are on a 'dev' source of the project.<br>
-Once you have all dependencies installed, from the root_folder of cutevariant, simply run: 
+Once you have all dependencies installed (+ `PyInstaller==4.0`), from the root_folder of cutevariant, simply run: 
 ```python
 pyinstaller -i icon.ico --name="cutevariant_x64" --hidden-import json --add-data "cutevariant;cutevariant" cutevariant\__main__.py
 ```
