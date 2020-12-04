@@ -24,3 +24,4 @@ Once you have all dependencies installed, from the root_folder of cutevariant, s
 ```python
 pyinstaller -i icon.ico --name="cutevariant_x64" --hidden-import json --add-data "cutevariant;cutevariant" cutevariant\__main__.py
 ```
+Then you should have your new Windows exe here:`<cutevariant_rootFolder>/dist/cutevariant_x64/cutevariant_x64.exe`
