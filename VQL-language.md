@@ -54,45 +54,59 @@ SELECT chr, pos FROM variants WHERE case_count_ref = 4 AND control_count_hom = 6
 ```
 
 # WHERE clause 
+*WHERE* clause is used to filter variants according to condition rules. 
 
-WHERE clause is used to keep variants according a condition rules. 
-Here are the list of accepted operators : 
+## List of accepted operators
+- Comparative operators:
+```sql
+WHERE field = "value" 
+WHERE field = 234
+WHERE field != 324
+WHERE field > 34
+WHERE field < 30
+```
 
-- field = "value" 
-- field = 234
-- field != 324
-- field > 34
-- field < 30
-- field IN ("CFTR", "boby")
-- field IN WORDSET["mylist"]  # See WORDSETS 
-- field LIKE "test" (apply to string-like fields, *eg.* `WHERE gene LIKE "NTRK%"`, to filter variants on genes NTRK1, NTRK2...)
-- field NOT LIKE "test" (opposite of 'LIKE' operator)
-- field ~ "\d+"  # Regular expression 
-- field HAS "exonic" (apply to list-like fields, *eg.* `WHERE consequence HAS "stop_gained"`)
-- field IS NULL (the 'NULL' being a field with NO defined value ; 0 != NULL) 
-- field IS NOT NULL (opposite of 'IS NULL' expression)
+- Membership operators:
+```sql
+WHERE field IN ("CFTR", "boby")
+WHERE field IN WORDSET["mylist"]  # See WORDSETS
+WHERE field HAS "exonic" (apply to list-like fields, *eg.* `WHERE consequence HAS "stop_gained"`)
+```
 
-- Filters fields using WHERE clause 
+- String comparison operators (apply mostly to string-like fields):
+```sql
+WHERE field LIKE "test" (, *eg.* `WHERE gene LIKE "NTRK%"`, to filter variants on genes NTRK1, NTRK2...)
+WHERE field NOT LIKE "test" (opposite of 'LIKE' operator)
+WHERE field ~ "\d+"  # Regular expression 
+```
+
+- Special cases using 'NULL' SQL private word:
+```sql
+WHERE field IS NULL (the 'NULL' being a field with NO defined value ; 0 != NULL) 
+WHERE field IS NOT NULL (opposite of 'IS NULL' expression)
+```
+
+## Examples using WHERE
+- Filters fields using *WHERE*:
 ```sql 
 SELECT chr,pos FROM variants WHERE pos > 3 
 ```
-- Where clause can be a nested condition of OR/AND statements
+- *WHERE* can be a nested condition of OR/AND statements:
 ```sql 
 SELECT chr,pos FROM variants WHERE (pos > 3 AND pos < 100) OR (impact = 'HIGH')
 ```
 
-- Where clause support regular expression . But this can be computing intensive
+- *WHERE* supports regular expression. But this can be computing intensive:
 ```sql 
 SELECT chr,pos FROM variants WHERE transcript ~ "NM.+"
 ```
 
-- *Has* operator looks for a word in a list separated by semicolon ( exonic;intronic)
+- *HAS* operator looks for a word in a list separated by semicolon (exonic;intronic)
 ```sql 
 SELECT chr,pos FROM variants WHERE consequence HAS "exonic"
 ```
 
-- You can also filter using inline word set or a created one.
-
+- You can also filter using inline wordSet or a created one:
 ```sql 
 SELECT chr,pos FROM variants WHERE gene IN ("CFTR", "GJB2")
 SELECT chr,pos FROM variants WHERE gene IN WORDSET["genelist"] 
@@ -108,7 +122,7 @@ CREATE myselection FROM variants WHERE gene = 'CFTR'
 SELECT chr,pos FROM myselection
 ```
 
-You can also create a selections using set operation performed on 2 different selections.
+You can also create a selection using set operation performed on 2 different selections.
 Actually union, intersection and difference are supported 
 
 ```sql
@@ -127,11 +141,10 @@ CREATE myselection FROM variants INTERSECT "/home/boby/panel.bed"
 ```
 
 # IMPORT clause 
-VQL supports importation of different features. Actually, it support only word WORDSETS. 
-For example, using a simple text file containing a list of word : 
+VQL supports importation of different features. Currently, it supports only word WORDSETS. 
+For example, using a simple text file containing a list of words : 
 
 ```sql 
-
 IMPORT WORDSETS "gene.txt" AS mygenes
 SELECT chr, pos FROM variants WHERE gene in WORDSET["mygenes"]
 
