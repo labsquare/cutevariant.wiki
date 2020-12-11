@@ -65,11 +65,11 @@ Here are the list of accepted operators :
 - field < 30
 - field IN ("CFTR", "boby")
 - field IN WORDSET["mylist"]  # See WORDSETS 
-- field LIKE "test" (apply to string-like fields, *eg.* `WHERE gene LIKE "NTRK"`, to filter variants on genes NTRK1, NTRK2...)
+- field LIKE "test" (apply to string-like fields, *eg.* `WHERE gene LIKE "NTRK%"`, to filter variants on genes NTRK1, NTRK2...)
 - field NOT LIKE "test" (opposite of 'LIKE' operator)
 - field ~ "\d+"  # Regular expression 
 - field HAS "exonic" (apply to list-like fields, *eg.* `WHERE consequence HAS "stop_gained"`)
-- field IS NULL
+- field IS NULL (the 'NULL' being a field with NO defined value ; 0 != NULL) 
 - field IS NOT NULL (opposite of 'IS NULL' expression)
 
 - Filters fields using WHERE clause 
