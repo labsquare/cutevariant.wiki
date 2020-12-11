@@ -56,7 +56,7 @@ SELECT chr, pos FROM variants WHERE case_count_ref = 4 AND control_count_hom = 6
 # WHERE clause 
 
 WHERE clause is used to keep variants according a condition rules. 
-Here are the list of accepted operator : 
+Here are the list of accepted operators : 
 
 - field = "value" 
 - field = 234
@@ -65,10 +65,12 @@ Here are the list of accepted operator :
 - field < 30
 - field IN ("CFTR", "boby")
 - field IN WORDSET["mylist"]  # See WORDSETS 
-- field LIKE "test"
-- field NOT LIKE "test" 
+- field LIKE "test" (apply to string-like fields, *eg.* `WHERE LIKE "stop_gained"`)
+- field NOT LIKE "test" (opposite of 'LIKE' operator)
 - field ~ "\d+"  # Regular expression 
-- field has "exonic" 
+- field HAS "exonic" (apply to list-like fields, *eg.* `WHERE consequence HAS "stop_gained"`)
+- field IS NULL
+- field IS NOT NULL
 
 - Filters fields using WHERE clause 
 ```sql 
