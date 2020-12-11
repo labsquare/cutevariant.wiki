@@ -65,12 +65,12 @@ Here are the list of accepted operators :
 - field < 30
 - field IN ("CFTR", "boby")
 - field IN WORDSET["mylist"]  # See WORDSETS 
-- field LIKE "test" (apply to string-like fields, *eg.* `WHERE LIKE "stop_gained"`)
+- field LIKE "test" (apply to string-like fields, *eg.* `WHERE gene LIKE "NTRK"`, to filter variants on genes NTRK1, NTRK2...)
 - field NOT LIKE "test" (opposite of 'LIKE' operator)
 - field ~ "\d+"  # Regular expression 
 - field HAS "exonic" (apply to list-like fields, *eg.* `WHERE consequence HAS "stop_gained"`)
 - field IS NULL
-- field IS NOT NULL
+- field IS NOT NULL (opposite of 'IS NULL' expression)
 
 - Filters fields using WHERE clause 
 ```sql 
@@ -78,7 +78,7 @@ SELECT chr,pos FROM variants WHERE pos > 3
 ```
 - Where clause can be a nested condition of OR/AND statements
 ```sql 
-SELECT chr,pos FROM variants WHERE (pos > 3 AND pos < 100) OR ( impact = 'HIGH')
+SELECT chr,pos FROM variants WHERE (pos > 3 AND pos < 100) OR (impact = 'HIGH')
 ```
 
 - Where clause support regular expression . But this can be computing intensive
