@@ -13,9 +13,13 @@ Here are some examples of valid placeholders:<br>
 Eventually, click on `Save all`
 
 
-## Default link
-The default link controls the database linked with the action of **double-clicking on a variant** from the variant view.<br>
-To do that, select an already added mask and click the `Set as default` button. Your mask should now have a *bold font*.
+## Default mask
+The default mask controls the database linked with the action of **double-clicking on a variant** from the variant view.<br>
+To do that, select an already added mask and click the `Set as default` button. Your mask should now have a ***bold font***.
+
+## Execute a non-default mask
+A part from the default mask that is executed by double-clicking, the rest of your (non-default) masks can be executed *via* the contextual menu of Cutevariant:<br>
+=> **Right-click on a variant, then go on 'External links'** and click on the name of one of your other masks
 
 
 ## Some examples of URL
