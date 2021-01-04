@@ -115,19 +115,19 @@ Example:
 ```python
 from cutevariant.gui import plugin, settings
 
-class CityPane(settings.BaseWidget):
+class CityPane(settings.PageWidget):
      def load(self):
          return True
      def save(self):
          return True 
 
-class StylePane(settings.BaseWidget):
+class StylePane(settings.PageWidget):
      def load(self):
          return True
      def save(self):
          return True 
 
-class FelixSettingsWidget(plugin.PluginSettingsWidget):
+class FelixSettingsWidget(plugin.SectionWidget):
     def __init__(self, parent=None):
         super().__init__(parent)
         self.add_settings_widget(CityPane())
