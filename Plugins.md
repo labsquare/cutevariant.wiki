@@ -4,7 +4,7 @@ Plugins make possible to enhance cutevariant application with different kind of 
 
 ## Plugin directory structure
 
-To create a plugin, you must write a python package with at least two files: `widgets.py` and a `__init__.py`. 
+To create a plugin, you must write a python package with at least two files. `__init__.py` and  `widget.py` into the plugins directory.
 The following tree illustrates the plugins folder with 1 plugin:
 
 Example:
@@ -14,7 +14,6 @@ Example:
     └── plugin_name
         ├── __init__.py
         ├── widgets.py
-        └── dialogs.py
 ```
 
 A plugin directory must be named in snake_case. It contains modules whose will
@@ -75,8 +74,8 @@ Example:
 
 ## PluginWidget example
 The widgets module must contain a class called [Name]Widget which inherits from PluginWidget .
-The prefix [Name] of this class must be the  same as the module Name capitalized. For instance, if the module name is felix, the class must be named FelixWidget.  
-The module must be place in the plugins/ directory of cutevariant.
+The prefix [Name] of this class must be the  same as the module Name capitalized. For instance, if the module name is felix, the class must be named FelixWidget. 
+You can override methods descrive above bellow to react with the application. 
 
 Example:
 
@@ -91,6 +90,19 @@ class FelixWidget(plugin.PluginWidget):
         main_layout = QVBoxLayout()
         main_layout.addWidget(QPushButton("hello felix"))
         self.setLayout(main_layout)
+
+    def on_register(self, mainwindow):
+        '''call at startup when plugin is register to the mainview '''
+        pass 
+
+    def on_open_project(self, conn):
+        '''call when opening a new project as sqlite connection '''
+        pass
+   
+    def on_refresh(self):
+        '''call each time the plugin is asked for refresh. For instance when a VQL has been updated '''
+        pass
+
 
 
 # You can test the plugin directly by running the script bellow 
