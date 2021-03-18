@@ -31,6 +31,8 @@ However, how to structure a functional code is up to you.
 Style errors can be corrected or detected by linters or correctors such as
 pylint/prospector and black (see below).
 
+You could also read advices from websites like [openclassrooms](
+https://openclassrooms.com/fr/courses/235344-apprenez-a-programmer-en-python/235263-de-bonnes-pratiques).
 
 Tabs
 ----
@@ -44,6 +46,7 @@ Whitespaces
 
 - No trailing spaces at the end of lines
 - Do not fill parenthesis with whitespaces
+- 1 space after, but not before a coma, a semicolon, two points
 
 Wrong:
 
@@ -145,6 +148,30 @@ Good:
         LOGGER.exception(e)
 
 
+Imports
+-------
+
+The order of imports is important to avoid pontential conflicts between libraries.
+
+We discern 2 types of imports:
+
+- "Standard" imports first: namely the libs built-ins, then the libs installed via pip
+- "Custom" imports: imports from the project itself.
+
+For example:
+
+    # Standard imports
+    import json
+    import vcf
+    # Custom imports
+    from .abstractwriter import AbstractWriter
+
+
+In addition, **we avoid relative paths in imports**.
+Prefer the use of absolute paths (starting from the root of the project).
+This avoids future headaches, if only for local testing of modules: The explicit is always preferable to the implicit.
+Cf.: https://chrisyeh96.github.io/2017/08/08/definitive-guide-python-imports.html#absolute-vs-relative-import
+
 
 Magic numbers vs. constants
 ---------------------------
@@ -159,7 +186,7 @@ Translations
 When doing changes to displayed strings in the GUI, please remember to update the translations.
 
 
-Docstrings et documentation en général: When to put it/What does it contain
+Docstrings et documentation in general: When to put it/What does it contain
 ---------------------------------------------------------------------------
 
 Autodocumented code is a myth.
@@ -183,24 +210,21 @@ Warnings:
 
 - Docstrings not acceptable (taken from real code):
 
-```
     """This function is cute because""" => get straight to the point: "Return x/Do y".
 
     """Similar to xxxx""" => use standardized reference (see below) """See Also:: :meth:`xxx`"""
 
     You are in `cutevariant/core/writer` directory and read:
     """Expose of high-level reader classes"""
-```
 
 
 - WTF (real) docstrings:
 
-```
     """As it says"""
     """Self explained"""
     """it is clear"""
-    """For tests only"""`
-```
+    """For tests only"""
+
 
 - Do not make blind Copy/Paste that may insert wrong information or that have nothing
 to do with the functions you are writing docstrings for.
@@ -226,8 +250,8 @@ If you see the first one, keep using it or rewrite everything in the second stan
 
 Note:
 
-One-line docstrings are accepted for "really obvious cases".
-But make no mistake, the return type is not always so obvious that it doesn't require explanation.
+    One-line docstrings are accepted for "really obvious cases".
+    But make no mistake, the return type is not always so obvious that it doesn't require explanation.
 
 
     Example of good candidate for one-line docstring:
@@ -265,13 +289,14 @@ reStructuredText (PEP 287):
     True
     """
 
+
 Google Napoléon (PEP 484):
 --------------------------
 
 Type annotations depend on the typing module used to annotate function signatures:
 
-https://docs.python.org/3/library/typing.html#typing.List
-https://mypy.readthedocs.io/en/latest/builtin_types.html#built-in-types
+    https://docs.python.org/3/library/typing.html#typing.List
+    https://mypy.readthedocs.io/en/latest/builtin_types.html#built-in-types
 
     Type                Description
     ----                -----------
@@ -287,6 +312,7 @@ https://mypy.readthedocs.io/en/latest/builtin_types.html#built-in-types
     Iterable[int]       iterable object containing ints
     Sequence[bool]      sequence of booleans
     Any                 dynamically typed value with an arbitrary type
+
 
 
 Typing hints may seem to overload function signatures, **however the description
@@ -335,13 +361,14 @@ Full example:
 
 Links:
 
-    - Python guide Google Napoléon/Sphinx
+    Python guide Google Napoléon/Sphinx
     https://google.github.io/styleguide/pyguide.html#38-comments-and-docstrings
 
-    - Official ReSt doc from sphinx
+
+    Official ReSt doc from sphinx
     http://www.sphinx-doc.org/en/1.6/domains.html#cross-referencing-python-objects
 
-    - ReStructuredText/Google-style/Numpy-stylem/Doctests
+    ReStructuredText/Google-style/Numpy-stylem/Doctests
     https://thomas-cokelaer.info/tutorials/sphinx/docstring_python.html
     http://queirozf.com/entries/python-docstrings-reference-examples
     https://stackoverflow.com/questions/3898572/what-is-the-standard-python-docstring-format
@@ -400,7 +427,7 @@ Classes
 -------
 
 About private and protected variables
-*************************************
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Avoid using underscore in front of variables to "make them private" (i.e. `_my_private_var`).
 This concept does not exist much in Python and is not recommended.
@@ -412,9 +439,8 @@ While they enable name mangling by the interpreter you may think you are hiding 
 outside of your classes but in reality you are making your code base highly and unnecessarily complex.
 Ex: (i.e. `__my_very_very_private_var`)
 
-
 About properties
-****************
+~~~~~~~~~~~~~~~~
 
 TL;DR: Properties ARE suitable in Python POO paradigm.
 
@@ -432,6 +458,26 @@ vs. a class used in production that does not have properties.
 
 Disadvantages:
 - Hide expensive treatments from the user who thinks he is simply accessing attributes.
+
+
+Further reading
+===============
+
+Google Python Style Guide...
+
+
+
+the most important skills for a programmer are “pattern recognition” and knowing where to look things up
+
+De 2 choses l'une, soit la personne est tout aussi bordélique et ne verra pas le bordel mais bientot ne pourra plus maintenir
+le projet =< le projet va mourir.
+Soit la personne est plus rigoureuse et voyant l'évolution du projet, finira par l'abandonner =< le projet va mourir.
+Du coup ça nous donne un projet globalement maintenable uniquement par les auteurs.
+
+
+
+> Make it work first , clean after ! :D
+cf remarque déjà écrite... pire manière de travailler.
 
 
 Règles de bonnes pratiques à propos de git
@@ -630,5 +676,4 @@ on the development branch (devel)
 
 - mention the problem in the pull-request by asking for advice or help;
 - the broken test concerns code not related to the proposed implementation.
-
 
