@@ -1,4 +1,4 @@
-```
+```bash
 
 git checkout devel 
 prerelease # 0.3.4dev -> 0.3.5 
