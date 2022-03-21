@@ -25,3 +25,11 @@ Once you have all dependencies installed (+ `PyInstaller==4.0`), from the root_f
 pyinstaller -i icon.ico --name="cutevariant_x64" --hidden-import json --add-data "cutevariant;cutevariant" cutevariant\__main__.py
 ```
 Then you should have your new Windows exe here: `<cutevariant_rootFolder>/dist/cutevariant_x64/cutevariant_x64.exe`
+
+## Building your own Windows standalone binary with nuitka
+Install nuitka in your working environment with:
+```pip install nuitka```
+Assuming you're positioned in this repository's root folder, run:
+```nuitka --standalone --plugin-enable=pyside6 --plugin-enable=numpy --include-data-dir=cutevariant\cutevariant=cutevariant --include-plugin-dir=cutevariant\cutevariant\core --include-plugin-dir=cutevariant\cutevariant\gui --outputdir=<your_output_dir> cutevariant\cutevariant\__main__.py```
+
+Your Windows exe should be here: `<your_output_dir>\__main__.dist\__main__.exe`
