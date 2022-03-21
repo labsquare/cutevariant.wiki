@@ -27,7 +27,7 @@ pyinstaller -i icon.ico --name="cutevariant_x64" --hidden-import json --add-data
 Then you should have your new Windows exe here: `<cutevariant_rootFolder>/dist/cutevariant_x64/cutevariant_x64.exe`
 
 ## Building your own Windows standalone binary with nuitka
-Install nuitka in your working environment with:
+First install nuitka in your working environment with:
 ```pip install nuitka```
 
 Assuming you're positioned in this repository's root folder, run:
