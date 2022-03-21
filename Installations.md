@@ -29,6 +29,7 @@ Then you should have your new Windows exe here: `<cutevariant_rootFolder>/dist/c
 ## Building your own Windows standalone binary with nuitka
 Install nuitka in your working environment with:
 ```pip install nuitka```
+
 Assuming you're positioned in this repository's root folder, run:
 ```nuitka --standalone --plugin-enable=pyside6 --plugin-enable=numpy --include-data-dir=cutevariant\cutevariant=cutevariant --include-plugin-dir=cutevariant\cutevariant\core --include-plugin-dir=cutevariant\cutevariant\gui --outputdir=<your_output_dir> cutevariant\cutevariant\__main__.py```
 
