@@ -31,6 +31,6 @@ First install nuitka in your working environment with:
 ```pip install nuitka```
 
 Assuming you're positioned in this repository's root folder, run:
-```nuitka --standalone --plugin-enable=pyside6 --plugin-enable=numpy --include-data-dir=cutevariant\cutevariant=cutevariant --include-plugin-dir=cutevariant\cutevariant\core --include-plugin-dir=cutevariant\cutevariant\gui --outputdir=<your_output_dir> cutevariant\cutevariant\__main__.py```
+```nuitka --standalone --onefile -o cutevariant.exe --plugin-enable=pyside6 --plugin-enable=numpy --include-data-dir=cutevariant\cutevariant=cutevariant --include-plugin-dir=cutevariant\cutevariant\core --include-plugin-dir=cutevariant\cutevariant\gui --output-dir=<your_output_dir> cutevariant\cutevariant\__main__.py```
 
 Your Windows exe should be here: `<your_output_dir>\__main__.dist\__main__.exe`
